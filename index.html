@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>31 Días para Ustedes ✨ | Edición Fin de Año</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --card-glass: rgba(24, 24, 27, 0.65);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: #fafafa;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(236, 72, 153, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.12), transparent 40%);
+      min-height: 100vh;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Animaciones suaves */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.25); }
+      50% { box-shadow: 0 0 35px rgba(236, 72, 153, 0.45); }
+    }
+
+    @keyframes equalizer {
+      0%, 100% { height: 4px; }
+      50% { height: 18px; }
+    }
+
+    .card-unlocked {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-unlocked:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 0 15px 35px -10px rgba(236, 72, 153, 0.3);
+    }
+
+    .card-today {
+      animation: pulseGlow 3s infinite ease-in-out;
+      border: 1.5px solid rgba(251, 191, 36, 0.75);
+    }
+
+    .card-locked {
+      background: rgba(18, 18, 21, 0.45);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: not-allowed;
+    }
+
+    .card-grand-finale {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(236, 72, 153, 0.18), rgba(139, 92, 246, 0.18));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: #fbbf24;
+      border-radius: 99px;
+      animation: equalizer 0.8s infinite ease-in-out;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+
+    /* Shake para tarjetas bloqueadas */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Scrollbar estilizado */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500/30 selection:text-pink-200">
+
+  <!-- Barra Superior de Estado -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 flex items-center justify-center shadow-lg shadow-pink-500/20">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-sm sm:text-base tracking-tight text-white">Diciembre • 31 Cápsulas</h1>
+          <p class="text-[11px] text-zinc-400">Para Ariana, Sarai & Brisa ✨</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Indicador de progreso -->
+        <div class="hidden sm:flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-xs">
+          <span class="text-zinc-400">Abiertas:</span>
+          <span id="openedCount" class="font-bold text-amber-400">0 / 31</span>
+        </div>
+
+        <!-- Botón de Música Global / Silenciar -->
+        <button id="audioToggleBtn" onclick="toggleAudioMute()" class="flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-xs font-medium transition">
+          <i id="audioIcon" data-lucide="volume-2" class="w-4 h-4 text-amber-400"></i>
+          <span id="audioLabel">Sonido ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="max-w-6xl mx-auto px-4 pt-8 pb-20">
+    <section class="text-center max-w-2xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium mb-4">
+        <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+        <span>Edición Especial de Fin de Año • 2026</span>
+      </div>
+      <h2 class="font-serif-display text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
+        Un detalle por cada día para cerrar el año juntos
+      </h2>
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+        Cada día de diciembre se desbloquea una tarjeta nueva con su propia melodía, un mensaje especial y un reto para mandar al grupo de WhatsApp. 
+        <span class="text-zinc-200 font-medium">Sin hacer trampa:</span> solo se abre hasta la fecha de hoy.
+      </p>
+
+      <!-- Barra de Nivel de Intensidad -->
+      <div class="mt-6 max-w-md mx-auto bg-zinc-900/80 border border-white/10 rounded-2xl p-3.5">
+        <div class="flex justify-between text-[11px] font-medium text-zinc-400 mb-1.5">
+          <span>Día 1: Calentando motores</span>
+          <span class="text-amber-400">Día 31: Gran Final ✨</span>
+        </div>
+        <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+          <div id="monthProgressBar" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 rounded-full transition-all duration-700" style="width: 3%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast de Aviso cuando intentan abrir un día futuro -->
+    <div id="lockedToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+      <div class="bg-zinc-900/95 border border-pink-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl">
+        <div class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 shrink-0">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+        </div>
+        <div class="text-xs sm:text-sm">
+          <p class="font-semibold text-pink-200" id="toastTitle">¡Aún no es momento!</p>
+          <p class="text-zinc-400" id="toastDesc">Esta cápsula se desbloquea el día correspondiente.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de los 31 Días -->
+    <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3.5 sm:gap-4">
+      <!-- Se renderiza dinámicamente con JS -->
+    </div>
+  </main>
+
+  <!-- Modal de Tarjeta Abierta -->
+  <div id="dayModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity">
+    <div id="modalCard" class="relative w-full max-w-lg rounded-3xl bg-zinc-900 border border-white/15 shadow-2xl overflow-hidden transform transition-all scale-95 opacity-0">
+      
+      <!-- Banner Visual Superior Dinámico por Día -->
+      <div id="modalVisualHeader" class="relative h-44 p-6 flex flex-col justify-between overflow-hidden">
+        <!-- SVG / Patrón decorativo único inyectado aquí -->
+        <div id="modalPattern" class="absolute inset-0 opacity-35 pointer-events-none"></div>
+        
+        <div class="relative z-10 flex items-center justify-between">
+          <span id="modalBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-black/40 backdrop-blur-md text-white border border-white/15">
+            Día 01
+          </span>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="relative z-10 flex items-end justify-between">
+          <div>
+            <p id="modalStageLabel" class="text-xs font-medium text-white/80 uppercase tracking-widest mb-0.5">Etapa 1 • Chispa Inicial</p>
+            <h3 id="modalTitle" class="font-serif-display text-2xl sm:text-3xl font-bold text-white leading-tight">Título del día</h3>
+          </div>
+          <div id="modalIconBox" class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-lg">
+            <!-- Icono -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenido de la Cápsula -->
+      <div class="p-6 space-y-5">
+        
+        <!-- Reproductor Musical Integrado de la Tarjeta -->
+        <div class="flex items-center justify-between bg-zinc-950/70 border border-white/10 rounded-2xl p-3">
+          <div class="flex items-center gap-3">
+            <button id="replayMusicBtn" onclick="replayCurrentDayMusic()" class="w-9 h-9 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 flex items-center justify-center transition shrink-0">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </button>
+            <div>
+              <p class="text-xs font-semibold text-white" id="trackTitle">Melodía del Día #1</p>
+              <p class="text-[11px] text-zinc-400" id="trackMood">Ambiente cálido • Sintetizador</p>
+            </div>
+          </div>
+          <div id="equalizerAnim" class="flex items-end gap-1 h-5 px-2">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+        </div>
+
+        <!-- Mensaje / Frase -->
+        <div class="space-y-2">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-amber-400 uppercase tracking-wider">
+            <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+            <span>Mensaje para ustedes</span>
+          </div>
+          <p id="modalMessage" class="text-zinc-200 text-sm sm:text-base leading-relaxed font-normal">
+            Aquí va el mensaje del día.
+          </p>
+        </div>
+
+        <!-- Reto para el Grupo de WhatsApp -->
+        <div class="rounded-2xl bg-gradient-to-br from-pink-500/15 via-purple-500/10 to-amber-500/15 border border-pink-500/25 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-pink-300 uppercase tracking-wider">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              Reto para el grupo
+            </span>
+            <span id="challengePoints" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-200">
+              Nivel 1
+            </span>
+          </div>
+          <p id="modalChallenge" class="text-white text-sm font-medium leading-relaxed">
+            Aquí va el reto divertido.
+          </p>
+          <button onclick="copyChallengeToWhatsApp()" id="copyBtn" class="w-full mt-2 py-2.5 px-4 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 font-semibold text-xs flex items-center justify-center gap-2 transition shadow-md">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Copiar reto para mandar al grupo</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE FECHA ACTUAL
+    // =========================================================================
+    // Usa la fecha real del dispositivo.
+    // NOTA PARA PRUEBAS: Si quieres probar cómo se ven todos los días desbloqueados 
+    // antes del 31 de diciembre, cambia `DEBUG_UNLOCK_ALL` a `true`, pero déjalo en `false` antes de enviarlo.
+    const DEBUG_UNLOCK_ALL = false;
+
+    function getAvailableMaxDay() {
+      if (DEBUG_UNLOCK_ALL) return 31;
+      const now = new Date();
+      const month = now.getMonth(); // 11 = Diciembre (0-indexed)
+      const day = now.getDate();
+      if (month === 11) {
+        return day; // En diciembre, desbloquea hasta el día actual (1 al 31)
+      }
+      // Si entran antes de diciembre, solo día 0 (ninguno) o 1 para preview; si es enero, todos.
+      return month > 11 ? 31 : 0;
+    }
+
+    // =========================================================================
+    // DATA DE LOS 31 DÍAS (DE MENOS A MÁS: DE BUENO A INOLVIDABLE)
+    // =========================================================================
+    const DECEMBER_DAYS = [
+      // SEMANA 1: CALENTANDO MOTORES (Días 1 al 7)
+      {
+        day: 1,
+        stage: "Etapa 1 • El Inicio",
+        title: "Arranca el Último Capítulo",
+        icon: "sunrise",
+        gradient: "from-indigo-600 via-purple-600 to-pink-500",
+        pattern: "circles",
+        trackName: "Amanecer Urbano",
+        notes: [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        message: "Empieza diciembre y con él los últimos 31 días de este año. Gracias por hacer que cada conversación, risa y ocurrencia en el grupo valga oro.",
+        challenge: "Manden al grupo una foto de lo primero que tienen al frente ahora mismo (sin ordenar nada) y califiquen su energía de hoy del 1 al 10."
+      },
+      {
+        day: 2,
+        stage: "Etapa 1 • El Inicio",
+        title: "Modo Detective",
+        icon: "search",
+        gradient: "from-blue-600 via-cyan-500 to-teal-400",
+        pattern: "grid",
+        trackName: "Pistas en el Aire",
+        notes: [293.66, 349.23, 440.00, 523.25], // Dm7
+        message: "A veces los mejores recuerdos están escondidos en la galería del celular esperando a que alguien los vuelva a sacar a la luz.",
+        challenge: "Busquen en su galería la foto más random o graciosa que tengan de este año y mándenla al grupo sin dar ningún contexto."
+      },
+      {
+        day: 3,
+        stage: "Etapa 1 • El Inicio",
+        title: "Soundtrack Oficial",
+        icon: "music",
+        gradient: "from-fuchsia-600 via-pink-500 to-rose-500",
+        pattern: "waves",
+        trackName: "Ritmo Compartido",
+        notes: [329.63, 392.00, 493.88, 587.33], // Em7
+        message: "Toda buena amistad tiene canciones que, apenas suenan, te recuerdan automáticamente a una persona o a un momento juntas.",
+        challenge: "Compartan el link o nombre de esa canción que no pueden dejar de escuchar esta semana y digan a quién del grupo se la dedican."
+      },
+      {
+        day: 4,
+        stage: "Etapa 1 • El Inicio",
+        title: "Pequeños Placeres",
+        icon: "coffee",
+        gradient: "from-amber-600 via-orange-500 to-yellow-500",
+        pattern: "dots",
+        trackName: "Tarde de Café",
+        notes: [349.23, 440.00, 523.25, 659.25], // Fmaj7
+        message: "Entre tantas cosas pendientes, nunca se olviden de darse un respiro y disfrutar algo rico solo porque sí.",
+        challenge: "Manden foto de su bebida o antojo favorito de hoy. La que mande el antojo más provocativo gana el título de 'Chef del Día'."
+      },
+      {
+        day: 5,
+        stage: "Etapa 1 • El Inicio",
+        title: "Sin Filtros",
+        icon: "smile",
+        gradient: "from-emerald-600 via-teal-500 to-cyan-500",
+        pattern: "circles",
+        trackName: "Risa Espontánea",
+        notes: [392.00, 493.88, 587.33, 698.46], // G7
+        message: "Lo mejor de este grupo es que nadie tiene que fingir estar perfecta: aquí se celebran los logros y se acompañan los días locos.",
+        challenge: "Selfie haciendo la cara más graciosa o exagerada que puedan en 5 segundos. Prohibido borrar y repetir."
+      },
+      {
+        day: 6,
+        stage: "Etapa 1 • El Inicio",
+        title: "Viaje en el Tiempo",
+        icon: "rewind",
+        gradient: "from-violet-600 via-indigo-500 to-blue-500",
+        pattern: "grid",
+        trackName: "Nostalgia Dulce",
+        notes: [220.00, 261.63, 329.63, 392.00], // Am7
+        message: "Si pudieran volver a vivir exactamente un día de este año solo por el gusto de repetirlo, ¿cuál elegirían?",
+        challenge: "Escriban en el grupo cuál fue su momento favorito del año hasta ahora en máximo 2 líneas."
+      },
+      {
+        day: 7,
+        stage: "Etapa 1 • El Inicio",
+        title: "Primera Semana Superada",
+        icon: "award",
+        gradient: "from-rose-600 via-pink-500 to-amber-500",
+        pattern: "waves",
+        trackName: "Brillo Dominical",
+        notes: [261.63, 329.63, 392.00, 523.25, 659.25],
+        message: "¡Primera semana de diciembre completada! La energía apenas está subiendo y lo que viene en las próximas semanas se pone mucho mejor.",
+        challenge: "Manden un audio de máximo 10 segundos imitando cómo suena su risa cuando algo les da demasiada risa de verdad."
+      },
+
+      // SEMANA 2: SUBIENDO LA ENERGÍA (Días 8 al 14)
+      {
+        day: 8,
+        stage: "Etapa 2 • Conexión",
+        title: "Telepatía del Grupo",
+        icon: "radio",
+        gradient: "from-purple-600 via-fuchsia-500 to-pink-500",
+        pattern: "dots",
+        trackName: "Frecuencia Exacta",
+        notes: [293.66, 369.99, 440.00, 554.37], // Dmaj7
+        message: "Cuando tres mentes se conectan bien, hasta los silencios o los stickers se entienden sin necesidad de explicar nada.",
+        challenge: "Manden al mismo tiempo (sin ponerse de acuerdo antes) el emoji que mejor define nuestra amistad."
+      },
+      {
+        day: 9,
+        stage: "Etapa 2 • Conexión",
+        title: "Talento Oculto",
+        icon: "palette",
+        gradient: "from-pink-600 via-rose-500 to-orange-500",
+        pattern: "circles",
+        trackName: "Trazo Creativo",
+        notes: [329.63, 415.30, 493.88, 622.25], // Emaj7
+        message: "Cada una tiene una creatividad única que hace que este grupo nunca sea aburrido.",
+        challenge: "Dibujen en una hoja (o en notas del celular) a las integrantes del grupo en 30 segundos y manden el resultado."
+      },
+      {
+        day: 10,
+        stage: "Etapa 2 • Conexión",
+        title: "Dato Curioso",
+        icon: "lightbulb",
+        gradient: "from-amber-500 via-yellow-500 to-lime-500",
+        pattern: "grid",
+        trackName: "Chispa Mental",
+        notes: [349.23, 440.00, 523.25, 659.25],
+        message: "Por más que nos conozcamos, siempre hay un detalle nuevo, una manía o una historia que todavía falta descubrir.",
+        challenge: "Confiesen un 'gusto culposo' (comida rara, canción o serie) que casi nadie sepa de ustedes."
+      },
+      {
+        day: 11,
+        stage: "Etapa 2 • Conexión",
+        title: "El Sticker Supremo",
+        icon: "message-circle",
+        gradient: "from-cyan-600 via-blue-500 to-indigo-600",
+        pattern: "waves",
+        trackName: "Bucle de Risas",
+        notes: [392.00, 493.88, 587.33, 739.99], // Gmaj7
+        message: "Hay stickers en WhatsApp que ya tienen voz propia cuando los mandan al chat.",
+        challenge: "Guerra de stickers: manden su Top 3 de stickers más usados del año y voten por el mejor."
+      },
+      {
+        day: 12,
+        stage: "Etapa 2 • Conexión",
+        title: "Energía Imparable",
+        icon: "flame",
+        gradient: "from-orange-600 via-red-500 to-pink-600",
+        pattern: "dots",
+        trackName: "Pulso Encendido",
+        notes: [440.00, 554.37, 659.25, 830.61], // Amaj7
+        message: "Admiro muchísimo las ganas que le ponen a todo lo que hacen, incluso cuando están cansadas. Son unas cracks.",
+        challenge: "Manden una foto haciendo pose de 'superheroína' o 'jefa absoluta' donde sea que estén."
+      },
+      {
+        day: 13,
+        stage: "Etapa 2 • Conexión",
+        title: "Viernes de Misterio",
+        icon: "eye",
+        gradient: "from-slate-700 via-purple-700 to-indigo-600",
+        pattern: "circles",
+        trackName: "Sombra y Luz",
+        notes: [246.94, 293.66, 369.99, 440.00], // Bm7
+        message: "Dicen que el 13 es de mala suerte, pero con amigas así la buena vibra está garantizada todos los días.",
+        challenge: "Cuenten una anécdota graciosa de algo que les salió al revés pero terminó siendo un mate de risa."
+      },
+      {
+        day: 14,
+        stage: "Etapa 2 • Conexión",
+        title: "Mitad del Camino",
+        icon: "compass",
+        gradient: "from-teal-500 via-emerald-500 to-amber-400",
+        pattern: "grid",
+        trackName: "Horizonte Dorado",
+        notes: [261.63, 329.63, 392.00, 493.88, 587.33],
+        message: "¡Llegamos casi a la mitad de diciembre! A partir de mañana las tarjetas suben de nivel y los retos se ponen más intensos.",
+        challenge: "Cada una debe escribir un cumplido sincero para las otras dos chicas del grupo."
+      },
+
+      // SEMANA 3: COMPLICIDAD TOTAL (Días 15 al 21)
+      {
+        day: 15,
+        stage: "Etapa 3 • Complicidad",
+        title: "La Mitad Exacta",
+        icon: "sparkles",
+        gradient: "from-pink-500 via-purple-500 to-indigo-500",
+        pattern: "waves",
+        trackName: "Destello Central",
+        notes: [329.63, 415.30, 493.88, 659.25],
+        message: "Día 15: mitad del mes. Gracias por estar siempre ahí, en las buenas, en las locuras y en los consejos de último minuto.",
+        challenge: "Busquen en el chat del grupo el mensaje más antiguo que encuentren y mándenle captura."
+      },
+      {
+        day: 16,
+        stage: "Etapa 3 • Complicidad",
+        title: "Cambio de Roles",
+        icon: "repeat",
+        gradient: "from-violet-600 via-fuchsia-600 to-rose-500",
+        pattern: "dots",
+        trackName: "Espejo Divertido",
+        notes: [349.23, 440.00, 523.25, 698.46],
+        message: "Nos conocemos tanto que ya sabemos exactamente qué frase diría cada una en cualquier situación.",
+        challenge: "Imiten por escrito (o en audio) la frase típica que siempre dice otra integrante del grupo."
+      },
+      {
+        day: 17,
+        stage: "Etapa 3 • Complicidad",
+        title: "Modo Cine",
+        icon: "film",
+        gradient: "from-red-600 via-rose-600 to-amber-500",
+        pattern: "circles",
+        trackName: "Escena Estelar",
+        notes: [293.66, 369.99, 440.00, 587.33],
+        message: "Si nuestra amistad fuera una película, definitivamente sería una mezcla entre comedia épica y drama con final feliz.",
+        challenge: "Pónganle un título de película a este año de nuestro grupo y digan quién haría cada papel."
+      },
+      {
+        day: 18,
+        stage: "Etapa 3 • Complicidad",
+        title: "Dosis de Orgullo",
+        icon: "star",
+        gradient: "from-amber-500 via-orange-500 to-pink-500",
+        pattern: "grid",
+        trackName: "Estrella Propia",
+        notes: [392.00, 493.88, 587.33, 783.99],
+        message: "A veces avanzan tanto que se olvidan de mirar atrás y ver todo lo que lograron este año. ¡Siéntanse orgullosas!",
+        challenge: "Manden al grupo un logro personal de este año (grande o pequeño) por el que se sientan felices."
+      },
+      {
+        day: 19,
+        stage: "Etapa 3 • Complicidad",
+        title: "Outfits & Estilo",
+        icon: "crown",
+        gradient: "from-fuchsia-600 via-pink-500 to-amber-400",
+        pattern: "waves",
+        trackName: "Pasarela Real",
+        notes: [440.00, 554.37, 659.25, 880.00],
+        message: "No importa si es ropa de gala o pijama de domingo, el estilo siempre está en la actitud.",
+        challenge: "Manden foto de su mejor outfit del año o de los zapatos/accesorios favoritos que usaron."
+      },
+      {
+        day: 20,
+        stage: "Etapa 3 • Complicidad",
+        title: "Cuenta Regresiva: 11 Días",
+        icon: "hourglass",
+        gradient: "from-blue-600 via-purple-600 to-pink-600",
+        pattern: "dots",
+        trackName: "Tic Tac Dorado",
+        notes: [261.63, 329.63, 392.00, 493.88, 659.25],
+        message: "Faltan solo 11 días para despedir el año. Que ningún pendiente les quite la paz ni las ganas de disfrutar.",
+        challenge: "Escriban 3 cosas que quieren dejar atrás en este año para empezar el próximo súper ligeras."
+      },
+      {
+        day: 21,
+        stage: "Etapa 3 • Complicidad",
+        title: "Solsticio de Amistad",
+        icon: "sun",
+        gradient: "from-amber-400 via-orange-500 to-rose-500",
+        pattern: "circles",
+        trackName: "Luz de Verano",
+        notes: [329.63, 415.30, 493.88, 622.25, 739.99],
+        message: "Hoy empieza una nueva estación y con ella las vibras más altas de todo el calendario. ¡Entramos en la recta final!",
+        challenge: "Propongan una salida o plan concreto para hacer juntas antes de que acabe el verano."
+      },
+
+      // SEMANA 4: RECTA FINAL ÉPICA (Días 22 al 28)
+      {
+        day: 22,
+        stage: "Etapa 4 • Recta Final",
+        title: "Recuerdos Imborrables",
+        icon: "camera",
+        gradient: "from-indigo-500 via-pink-500 to-amber-500",
+        pattern: "grid",
+        trackName: "Flash en la Memoria",
+        notes: [349.23, 440.00, 523.25, 659.25, 783.99],
+        message: "Las fotos congelan segundos, pero las historias detrás de ellas se quedan para siempre.",
+        challenge: "Manden su foto grupal (o collage) favorita donde salgamos juntas y digan qué recuerdan de ese día."
+      },
+      {
+        day: 23,
+        stage: "Etapa 4 • Recta Final",
+        title: "Premios del Grupo",
+        icon: "trophy",
+        gradient: "from-yellow-500 via-amber-500 to-orange-600",
+        pattern: "waves",
+        trackName: "Fanfarria de Oro",
+        notes: [261.63, 329.63, 392.00, 523.25, 659.25, 783.99],
+        message: "Es hora de repartir los premios oficiales de fin de año entre nosotras.",
+        challenge: "Entreguen un premio inventado a cada una (ej: 'Premio a la que siempre llega tarde', 'Premio a los mejores consejos')."
+      },
+      {
+        day: 24,
+        stage: "Etapa 4 • Recta Final",
+        title: "Noche de Gratitud",
+        icon: "heart",
+        gradient: "from-rose-500 via-pink-500 to-purple-600",
+        pattern: "dots",
+        trackName: "Abrazo Musical",
+        notes: [293.66, 369.99, 440.00, 554.37, 659.25],
+        message: "Más allá de cualquier fecha en el calendario, hoy es una excusa perfecta para decirles lo mucho que las quiero y valoro.",
+        challenge: "Manden un audio grupal deseándose lo mejor para esta noche y agradeciendo por un momento compartido este año."
+      },
+      {
+        day: 25,
+        stage: "Etapa 4 • Recta Final",
+        title: "Pausa & Recarga",
+        icon: "sparkles",
+        gradient: "from-amber-400 via-pink-500 to-indigo-600",
+        pattern: "circles",
+        trackName: "Calma Brillante",
+        notes: [329.63, 392.00, 493.88, 587.33, 739.99],
+        message: "Hoy se vale descansar, comer rico, reírse sin prisa y disfrutar la compañía de la gente que suma bonito a la vida.",
+        challenge: "Manden foto de su mood de descanso total de hoy (pijama, comida, peli o siesta)."
+      },
+      {
+        day: 26,
+        stage: "Etapa 4 • Recta Final",
+        title: "Visión 2027",
+        icon: "rocket",
+        gradient: "from-cyan-500 via-blue-600 to-purple-700",
+        pattern: "grid",
+        trackName: "Despegue Cósmico",
+        notes: [392.00, 493.88, 587.33, 739.99, 880.00],
+        message: "El año nuevo no empieza el 1 de enero, empieza desde que deciden qué sueños van a ir a conquistar.",
+        challenge: "Escriban una meta loca o sueño grande que quieran cumplir en el próximo año para que el grupo sea testigo."
+      },
+      {
+        day: 27,
+        stage: "Etapa 4 • Recta Final",
+        title: "Playlist del Recuerdo",
+        icon: "headphones",
+        gradient: "from-purple-600 via-pink-600 to-red-500",
+        pattern: "waves",
+        trackName: "Sinfonía Nocturna",
+        notes: [440.00, 523.25, 659.25, 783.99, 987.77],
+        message: "Si tuviéramos que ponerle música de fondo a todas nuestras charlas de madrugada, sería un disco platino.",
+        challenge: "Canten o tarareen en un audio de 5 segundos el coro de una canción que todas conozcamos."
+      },
+      {
+        day: 28,
+        stage: "Etapa 4 • Recta Final",
+        title: "Día de los Inocentes",
+        icon: "laugh",
+        gradient: "from-lime-500 via-emerald-500 to-teal-600",
+        pattern: "dots",
+        trackName: "Travesura Final",
+        notes: [261.63, 349.23, 440.00, 523.25, 698.46],
+        message: "¡Cuidado hoy! No se crean todo lo que lean… excepto que son las mejores amigas que alguien puede pedir.",
+        challenge: "Inventen una noticia falsa súper creíble sobre ustedes mismas y mándenla al grupo a ver quién cae primero."
+      },
+
+      // LOS 3 DÍAS CUMBRE (Días 29, 30 y 31 - CLÍMAX)
+      {
+        day: 29,
+        stage: "Clímax • Antesala",
+        title: "A 48 Horas del Cierre",
+        icon: "zap",
+        gradient: "from-fuchsia-600 via-amber-500 to-rose-600",
+        pattern: "circles",
+        trackName: "Preludio Estelar",
+        notes: [329.63, 415.30, 493.88, 622.25, 739.99, 830.61],
+        message: "Solo quedan 2 días después de hoy. Todo lo vivido en estos 12 meses nos trajo hasta aquí más fuertes, más sabias y más unidas.",
+        challenge: "Manden una foto del atardecer o del cielo de hoy desde donde estén, cerrando los últimos días del año."
+      },
+      {
+        day: 30,
+        stage: "Clímax • Penúltimo Acto",
+        title: "La Víspera Dorada",
+        icon: "gem",
+        gradient: "from-amber-400 via-pink-500 to-purple-700",
+        pattern: "waves",
+        trackName: "Antesala de Gala",
+        notes: [392.00, 493.88, 587.33, 739.99, 880.00, 987.77],
+        message: "Mañana se abre la cápsula #31. Hoy preparen el corazón, la mejor actitud y las ganas de celebrar que sobrevivimos y brillamos todo el año.",
+        challenge: "Graben un video corto (o selfie grupal/individual) haciendo un brindis simbólico por todo lo que superamos este año."
+      },
+      {
+        day: 31,
+        stage: "GRAN FINAL • CÁPSULA SUPREMA ✨",
+        title: "¡Lo Logramos, Reinas!",
+        icon: "crown",
+        gradient: "from-amber-300 via-pink-500 to-indigo-600",
+        pattern: "finale",
+        trackName: "Gran Final • Sinfonía 2027",
+        notes: [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50],
+        message: "Llegamos al día 31. Este calendario fue solo una excusa para recordarles cada día lo increíbles que son. Gracias por su amistad, su lealtad, sus risas y por ser equipo siempre. ¡Vamos por un año nuevo épico juntas!",
+        challenge: "RETO FINAL DEL AÑO: Manden un audio o video al grupo diciendo qué es lo que más agradecen de nuestra amistad y su deseo #1 para todas en el año que empieza esta noche. 🥂✨"
+      }
+    ];
+
+    // =========================================================================
+    // MOTOR DE AUDIO GENERATIVO (WEB AUDIO API) - SIN DEPENDENCIAS EXTERNAS
+    // =========================================================================
+    let audioCtx = null;
+    let isMuted = false;
+    let currentDayObj = null;
+    let activeTimers = [];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function stopCurrentMusic() {
+      activeTimers.forEach(id => clearTimeout(id));
+      activeTimers = [];
+    }
+
+    function playDayMelody(dayObj) {
+      if (isMuted) return;
+      initAudio();
+      stopCurrentMusic();
+
+      const notes = dayObj.notes;
+      const isFinale = dayObj.day === 31;
+      const tempoMs = isFinale ? 220 : 280;
+
+      // Arpegio ascendente + acorde cálido final
+      notes.forEach((freq, idx) => {
+        const timer = setTimeout(() => {
+          triggerSynthNote(freq, isFinale ? 1.6 : 1.1, isFinale ? 'triangle' : 'sine', 0.14);
+          // Armónico suave en octava superior
+          triggerSynthNote(freq * 2, 0.8, 'sine', 0.04);
+        }, idx * tempoMs);
+        activeTimers.push(timer);
+      });
+
+      // Acorde final envolvente
+      const chordTimer = setTimeout(() => {
+        notes.slice(0, 4).forEach(freq => {
+          triggerSynthNote(freq, 2.4, 'sine', 0.08);
+        });
+      }, notes.length * tempoMs + 100);
+      activeTimers.push(chordTimer);
+    }
+
+    function triggerSynthNote(frequency, duration, type = 'sine', maxGain = 0.12) {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(frequency, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(maxGain, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function playLockedSound() {
+      if (isMuted) return;
+      initAudio();
+      triggerSynthNote(180, 0.15, 'triangle', 0.1);
+      setTimeout(() => triggerSynthNote(140, 0.2, 'triangle', 0.1), 110);
+    }
+
+    function toggleAudioMute() {
+      isMuted = !isMuted;
+      const icon = document.getElementById('audioIcon');
+      const label = document.getElementById('audioLabel');
+      if (isMuted) {
+        stopCurrentMusic();
+        icon.setAttribute('data-lucide', 'volume-x');
+        icon.classList.replace('text-amber-400', 'text-zinc-500');
+        label.textContent = 'Sonido OFF';
+      } else {
+        icon.setAttribute('data-lucide', 'volume-2');
+        icon.classList.replace('text-zinc-500', 'text-amber-400');
+        label.textContent = 'Sonido ON';
+        if (currentDayObj) playDayMelody(currentDayObj);
+      }
+      lucide.createIcons();
+    }
+
+    function replayCurrentDayMusic() {
+      if (currentDayObj) {
+        if (isMuted) toggleAudioMute();
+        else playDayMelody(currentDayObj);
+      }
+    }
+
+    // =========================================================================
+    // PERSISTENCIA LOCAL (TARJETAS YA ABIERTAS)
+    // =========================================================================
+    const STORAGE_KEY = 'december_capsules_opened_v1';
+    function getOpenedDays() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markDayAsOpened(dayNum) {
+      const opened = getOpenedDays();
+      if (!opened.includes(dayNum)) {
+        opened.push(dayNum);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
+      }
+      updateStats();
+    }
+
+    function updateStats() {
+      const maxDay = getAvailableMaxDay();
+      const opened = getOpenedDays();
+      document.getElementById('openedCount').textContent = `${opened.length} / 31`;
+      const pct = Math.max(3, Math.round((Math.min(maxDay, 31) / 31) * 100));
+      document.getElementById('monthProgressBar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL CALENDARIO
+    // =========================================================================
+    function renderCalendar() {
+      const grid = document.getElementById('calendarGrid');
+      const maxAvailableDay = getAvailableMaxDay();
+      const openedDays = getOpenedDays();
+      grid.innerHTML = '';
+
+      DECEMBER_DAYS.forEach(item => {
+        const isUnlocked = item.day <= maxAvailableDay;
+        const isToday = item.day === maxAvailableDay;
+        const isOpened = openedDays.includes(item.day);
+        const isFinale = item.day === 31;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.id = `day-card-${item.day}`;
+        
+        // Clases visuales progresivas
+        let baseClasses = "relative group rounded-2xl p-4 text-left flex flex-col justify-between min-h-[132px] overflow-hidden focus:outline-none ";
+        if (isFinale) {
+          baseClasses += "col-span-2 sm:col-span-2 card-grand-finale ";
+        }
+        if (isUnlocked) {
+          baseClasses += "card-unlocked cursor-pointer ";
+          if (isToday) baseClasses += "card-today ";
+        } else {
+          baseClasses += "card-locked opacity-75 ";
+        }
+        card.className = baseClasses;
+
+        // Contenido interno de cada tarjeta
+        card.innerHTML = `
+          <!-- Resplandor sutil de fondo -->
+          <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-gradient-to-br ${item.gradient} opacity-${isUnlocked ? '25' : '5'} blur-xl group-hover:opacity-45 transition"></div>
+          
+          <div class="relative z-10 flex items-center justify-between w-full">
+            <span class="font-serif-display text-2xl sm:text-3xl font-bold ${isUnlocked ? 'text-white' : 'text-zinc-600'}">
+              ${String(item.day).padStart(2, '0')}
+            </span>
+            
+            ${isUnlocked 
+              ? `<span class="w-7 h-7 rounded-full flex items-center justify-center ${isOpened ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-400/20 text-amber-300'}">
+                   <i data-lucide="${isOpened ? 'check' : item.icon}" class="w-3.5 h-3.5"></i>
+                 </span>`
+              : `<span class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-zinc-600">
+                   <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                 </span>`
+            }
+          </div>
+
+          <div class="relative z-10 mt-4">
+            ${isToday ? `<span class="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">¡Hoy!</span>` : ''}
+            ${isFinale && !isUnlocked ? `<span class="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-400/80 mb-0.5">Gran Final ✨</span>` : ''}
+            <p class="text-xs font-semibold line-clamp-1 ${isUnlocked ? 'text-zinc-100' : 'text-zinc-500'}">
+              ${isUnlocked ? item.title : `Disponible el ${item.day} Dic`}
+            </p>
+            <p class="text-[11px] ${isUnlocked ? 'text-zinc-400' : 'text-zinc-600'} mt-0.5">
+              ${isUnlocked ? (isOpened ? 'Abierta • Ver de nuevo' : 'Toca para abrir ✨') : 'Bloqueada'}
+            </p>
+          </div>
+        `;
+
+        card.onclick = () => {
+          if (isUnlocked) {
+            openDayModal(item);
+          } else {
+            handleLockedClick(card, item.day);
+          }
+        };
+
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+      updateStats();
+    }
+
+    // =========================================================================
+    // INTERACCIÓN CON TARJETAS BLOQUEADAS Y DESBLOQUEADAS
+    // =========================================================================
+    let toastTimeout = null;
+    function handleLockedClick(cardEl, targetDay) {
+      playLockedSound();
+      cardEl.classList.remove('animate-shake');
+      void cardEl.offsetWidth; // reflow
+      cardEl.classList.add('animate-shake');
+
+      const toast = document.getElementById('lockedToast');
+      document.getElementById('toastTitle').textContent = `Cápsula #${targetDay} bloqueada`;
+      document.getElementById('toastDesc').textContent = `Vuelve el ${targetDay} de diciembre para descubrir su música y reto.`;
+
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    function generatePatternSVG(patternType) {
+      if (patternType === 'circles') {
+        return `<svg width="100%" height="100%"><circle cx="85%" cy="20%" r="70" fill="white" fill-opacity="0.15"/><circle cx="15%" cy="85%" r="50" fill="white" fill-opacity="0.1"/></svg>`;
+      }
+      if (patternType === 'waves') {
+        return `<svg width="100%" height="100%" viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M0,80 C120,140 280,20 400,90 L400,150 L0,150 Z" fill="white" fill-opacity="0.14"/></svg>`;
+      }
+      if (patternType === 'finale') {
+        return `<svg width="100%" height="100%"><circle cx="50%" cy="50%" r="120" stroke="white" stroke-width="1.5" stroke-dasharray="6 6" fill="none" opacity="0.3"/><circle cx="80%" cy="20%" r="40" fill="white" fill-opacity="0.2"/></svg>`;
+      }
+      return `<svg width="100%" height="100%"><defs><pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="white" fill-opacity="0.25"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg>`;
+    }
+
+    function openDayModal(dayObj) {
+      currentDayObj = dayObj;
+      markDayAsOpened(dayObj.day);
+      renderCalendar(); // Actualiza check de tarjeta abierta
+
+      // Configurar header dinámico
+      const header = document.getElementById('modalVisualHeader');
+      header.className = `relative h-44 p-6 flex flex-col justify-between overflow-hidden bg-gradient-to-br ${dayObj.gradient}`;
+      document.getElementById('modalPattern').innerHTML = generatePatternSVG(dayObj.pattern);
+
+      document.getElementById('modalBadge').textContent = `DÍA ${String(dayObj.day).padStart(2, '0')} DE 31`;
+      document.getElementById('modalStageLabel').textContent = dayObj.stage;
+      document.getElementById('modalTitle').textContent = dayObj.title;
+      document.getElementById('modalIconBox').innerHTML = `<i data-lucide="${dayObj.icon}" class="w-6 h-6"></i>`;
+
+      // Audio info
+      document.getElementById('trackTitle').textContent = dayObj.trackName;
+      document.getElementById('trackMood').textContent = `Melodía generativa • Cápsula #${dayObj.day}`;
+
+      // Mensaje y reto
+      document.getElementById('modalMessage').textContent = dayObj.message;
+      document.getElementById('modalChallenge').textContent = dayObj.challenge;
+      document.getElementById('challengePoints').textContent = dayObj.day === 31 ? 'NIVEL SUPREMO' : `Intensidad ${Math.ceil(dayObj.day / 6)}/6`;
+
+      // Resetear botón de copiar
+      const copyBtn = document.getElementById('copyBtn');
+      copyBtn.innerHTML = `<i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Copiar reto para mandar al grupo</span>`;
+
+      // Mostrar modal con animación
+      const modal = document.getElementById('dayModal');
+      const card = document.getElementById('modalCard');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      }, 10);
+
+      lucide.createIcons();
+      playDayMelody(dayObj);
+
+      // Efecto visual extra: Confeti progresivo (espectacular en el día 31)
+      if (typeof confetti === 'function') {
+        if (dayObj.day === 31) {
+          confetti({ particleCount: 140, spread: 90, origin: { y: 0.6 } });
+          setTimeout(() => confetti({ particleCount: 90, angle: 60, spread: 70, origin: { x: 0 } }), 350);
+          setTimeout(() => confetti({ particleCount: 90, angle: 120, spread: 70, origin: { x: 1 } }), 500);
+        } else if (dayObj.day >= 20) {
+          confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function closeModal() {
+      stopCurrentMusic();
+      const modal = document.getElementById('dayModal');
+      const card = document.getElementById('modalCard');
+      card.classList.remove('scale-100', 'opacity-100');
+      card.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 200);
+    }
+
+    function copyChallengeToWhatsApp() {
+      if (!currentDayObj) return;
+      const textToCopy = `✨ *Cápsula Día ${currentDayObj.day} — ${currentDayObj.title}*\n\n🎯 *Reto del día:* ${currentDayObj.challenge}`;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i><span>¡Copiado! Pégalo en WhatsApp</span>`;
+        lucide.createIcons();
+      });
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.getElementById('dayModal').addEventListener('click', (e) => {
+      if (e.target.id === 'dayModal') closeModal();
+    });
+
+    // Inicializar al cargar
+    window.addEventListener('DOMContentLoaded', renderCalendar);
+  </script>
+</body>
+</html>
